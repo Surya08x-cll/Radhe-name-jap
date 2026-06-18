@@ -1,0 +1,1112 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>🌸 Radhe Naam Jap – Premium</title>
+    <style>
+        /* ===== RESET & BASE ===== */
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        html, body {
+            overflow: hidden;
+            height: 100%;
+            width: 100%;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: #0d0a12;
+            color: #fce8ea;
+            transition: background 0.4s ease, color 0.4s ease;
+        }
+
+        :root {
+            --bg-primary: #0d0a12;
+            --glass-bg: rgba(255, 215, 220, 0.10);
+            --glass-border: rgba(255, 200, 210, 0.25);
+            --text-primary: #fce8ea;
+            --text-secondary: #e8c8cc;
+            --accent-soft: #ff9eb5;
+            --ripple-color: rgba(255, 200, 215, 0.55);
+            --card-shadow: 0 12px 48px rgba(0, 0, 0, 0.6);
+            --floating-om: rgba(255, 200, 215, 0.05);
+            --island-bg: rgba(20, 12, 25, 0.88);
+            --island-border: rgba(255, 180, 200, 0.3);
+            --btn-gradient: linear-gradient(145deg, #f8a5b8, #e07a92);
+            --btn-shadow: 0 0 70px rgba(240, 130, 160, 0.4);
+            --mantra-color: #ffc8d6;
+            --notice-bg: rgba(255, 200, 215, 0.06);
+            --glow-color: rgba(255, 180, 200, 0.6);
+            --number-gradient: linear-gradient(135deg, #ffb3c6, #ff6b8a, #ffd700);
+            --bg-gradient-start: #1a0f1a;
+            --bg-gradient-end: #0d0a12;
+            --goal-color: #ffb3c6;
+            --toast-bg: rgba(10, 6, 15, 0.55);
+            --toast-border: rgba(255, 200, 210, 0.20);
+        }
+
+        [data-theme="light"] {
+            --bg-primary: #fcf5f7;
+            --glass-bg: rgba(180, 120, 140, 0.08);
+            --glass-border: rgba(180, 120, 140, 0.18);
+            --text-primary: #2a1a22;
+            --text-secondary: #4a2a3a;
+            --accent-soft: #c75a7a;
+            --ripple-color: rgba(200, 80, 120, 0.25);
+            --card-shadow: 0 12px 48px rgba(120, 60, 80, 0.15);
+            --floating-om: rgba(200, 80, 120, 0.03);
+            --island-bg: rgba(250, 240, 245, 0.94);
+            --island-border: rgba(200, 80, 120, 0.2);
+            --btn-gradient: linear-gradient(145deg, #e07a92, #c05a72);
+            --btn-shadow: 0 0 50px rgba(200, 80, 120, 0.25);
+            --mantra-color: #8a4a5a;
+            --notice-bg: rgba(200, 80, 120, 0.04);
+            --glow-color: rgba(200, 80, 120, 0.3);
+            --number-gradient: linear-gradient(135deg, #e07a92, #c05a72, #d4a050);
+            --bg-gradient-start: #f5edef;
+            --bg-gradient-end: #fcf5f7;
+            --goal-color: #c75a7a;
+            --toast-bg: rgba(245, 235, 240, 0.50);
+            --toast-border: rgba(200, 80, 120, 0.15);
+        }
+
+        /* ===== APP CONTAINER ===== */
+        .app-container {
+            width: 100%;
+            max-width: 440px;
+            height: 100vh;
+            height: 100dvh;
+            margin: 0 auto;
+            padding: 0 16px 20px;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            background: radial-gradient(circle at 30% 40%, var(--bg-gradient-start) 0%, var(--bg-gradient-end) 80%);
+            transition: background 0.6s ease;
+            overflow-y: auto;
+            overflow-x: hidden;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+        }
+        .app-container::-webkit-scrollbar { display: none; }
+
+        /* ===== FLOATING BACKGROUND ===== */
+        .floating-bg {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none; z-index: 0; overflow: hidden;
+        }
+        .floating-bg .om {
+            position: absolute; font-size: 2.8rem; color: var(--floating-om);
+            font-weight: 300; animation: floatOm 18s infinite alternate ease-in-out;
+            user-select: none; opacity: 0.5;
+        }
+        .floating-bg .om:nth-child(1) { top: 6%; left: 4%; font-size: 3.6rem; animation-duration: 22s; }
+        .floating-bg .om:nth-child(2) { bottom: 12%; right: 3%; font-size: 4.2rem; animation-duration: 26s; animation-delay: 2s; }
+        .floating-bg .om:nth-child(3) { top: 38%; left: 78%; font-size: 2.2rem; animation-duration: 20s; animation-delay: 4s; }
+        .floating-bg .om:nth-child(4) { top: 70%; left: 8%; font-size: 3.0rem; animation-duration: 24s; animation-delay: 1s; }
+        .floating-bg .om:nth-child(5) { top: 18%; left: 50%; font-size: 2.6rem; animation-duration: 28s; animation-delay: 3s; }
+        .floating-bg .om:nth-child(6) { bottom: 30%; right: 12%; font-size: 3.2rem; animation-duration: 20s; animation-delay: 5s; }
+        .floating-bg .petal {
+            position: absolute; font-size: 1.2rem; opacity: 0.12;
+            animation: floatPetal 25s infinite linear; user-select: none;
+            color: var(--petal-color, rgba(255, 180, 200, 0.08));
+        }
+        .floating-bg .petal:nth-child(7) { left: 10%; animation-duration: 28s; animation-delay: 0s; font-size: 1.0rem; }
+        .floating-bg .petal:nth-child(8) { left: 25%; animation-duration: 22s; animation-delay: 3s; font-size: 1.4rem; }
+        .floating-bg .petal:nth-child(9) { left: 55%; animation-duration: 30s; animation-delay: 6s; font-size: 1.1rem; }
+        .floating-bg .petal:nth-child(10) { left: 75%; animation-duration: 24s; animation-delay: 2s; font-size: 1.3rem; }
+        .floating-bg .petal:nth-child(11) { left: 88%; animation-duration: 26s; animation-delay: 8s; font-size: 1.0rem; }
+
+        @keyframes floatOm {
+            0% { transform: translate(0,0) scale(1) rotate(0deg); opacity: 0.30; }
+            33% { transform: translate(18px,-28px) scale(1.08) rotate(6deg); opacity: 0.55; }
+            66% { transform: translate(-12px,20px) scale(0.92) rotate(-4deg); opacity: 0.35; }
+            100% { transform: translate(8px,-12px) scale(1.04) rotate(3deg); opacity: 0.50; }
+        }
+        @keyframes floatPetal {
+            0% { transform: translateY(0) rotate(0deg) scale(1); opacity: 0.12; }
+            25% { transform: translateY(-30vh) rotate(90deg) scale(1.2); opacity: 0.20; }
+            50% { transform: translateY(-60vh) rotate(180deg) scale(1.0); opacity: 0.15; }
+            75% { transform: translateY(-80vh) rotate(270deg) scale(0.8); opacity: 0.10; }
+            100% { transform: translateY(-100vh) rotate(360deg) scale(0.5); opacity: 0; }
+        }
+
+        /* ===== HEADER ===== */
+        .header {
+            position: relative; z-index: 2;
+            padding: 16px 4px 6px;
+            display: flex; justify-content: space-between; align-items: center;
+            flex-shrink: 0;
+        }
+        .header-left { display: flex; flex-direction: column; }
+        .app-title {
+            font-size: 1.5rem; font-weight: 700; letter-spacing: 0.5px;
+            background: linear-gradient(135deg, #ffb3c6, #f27a9a);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            background-clip: text;
+            display: flex; align-items: center; gap: 6px;
+        }
+        .app-title .flower { font-size: 1.2rem; -webkit-text-fill-color: initial; color: #ffb3c6; opacity: 0.8; }
+        .app-title .title-text { -webkit-text-fill-color: transparent; }
+        .app-subtitle {
+            font-size: 0.65rem; color: var(--text-secondary); opacity: 0.7;
+            letter-spacing: 1.2px; margin-top: 1px; font-weight: 300;
+        }
+        .header-actions { display: flex; gap: 8px; align-items: center; }
+        .icon-btn {
+            background: var(--glass-bg); border: 1px solid var(--glass-border);
+            border-radius: 50%; width: 38px; height: 38px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.1rem; cursor: pointer; color: var(--text-secondary);
+            transition: all 0.25s ease; backdrop-filter: blur(8px);
+            box-shadow: var(--card-shadow); touch-action: manipulation;
+        }
+        .icon-btn:active { transform: scale(0.90); }
+
+        /* ===== DYNAMIC ISLAND ===== */
+        .dynamic-island {
+            position: relative; z-index: 10;
+            margin: 4px 0 8px; padding: 0 4px; height: 40px;
+            display: flex; align-items: center; justify-content: center;
+            flex-shrink: 0;
+        }
+        .island-content {
+            background: var(--island-bg); backdrop-filter: blur(20px);
+            border: 1px solid var(--island-border); border-radius: 40px;
+            padding: 4px 20px; min-height: 36px; min-width: 150px;
+            display: flex; align-items: center; justify-content: center; gap: 10px;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.20);
+            transition: all 0.4s cubic-bezier(0.34,1.56,0.64,1);
+            transform: translateY(0); opacity: 1;
+        }
+        .island-content.hidden { transform: translateY(-20px); opacity: 0; pointer-events: none; }
+        .island-text { font-size: 0.9rem; font-weight: 500; color: var(--text-primary); white-space: nowrap; }
+        .island-icon { font-size: 1rem; opacity: 0.7; }
+
+        /* ===== STATS CARD ===== */
+        .stats-grid {
+            display: flex; flex-direction: column; gap: 6px;
+            position: relative; z-index: 2; margin: 2px 0 6px; flex-shrink: 0;
+        }
+        .stat-card {
+            background: var(--glass-bg); backdrop-filter: blur(14px);
+            border: 1px solid var(--glass-border); border-radius: 28px;
+            padding: 14px 24px; text-align: center;
+            box-shadow: var(--card-shadow);
+            position: relative; overflow: visible;
+        }
+        .stat-card .om-symbol {
+            font-size: 0.9rem; opacity: 0.3; color: var(--text-secondary);
+            position: absolute; top: 8px; right: 14px; font-weight: 300;
+        }
+        .stat-label {
+            font-size: 0.65rem; text-transform: uppercase; letter-spacing: 1.8px;
+            color: var(--text-secondary); opacity: 0.6; font-weight: 500;
+        }
+        .stat-number {
+            font-size: 3.2rem; font-weight: 800; line-height: 1.2;
+            font-variant-numeric: tabular-nums;
+            background: var(--number-gradient);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            background-clip: text;
+            background-size: 200% 200%; background-position: 0% 50%;
+            display: inline-block; transform-origin: center;
+            will-change: transform, background-position;
+        }
+        .stat-number.pop {
+            animation: numberPop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+        @keyframes numberPop {
+            0% { transform: scale(0.6) rotate(-8deg); opacity: 0.3; background-position: 100% 50%; filter: blur(2px); }
+            25% { transform: scale(1.35) rotate(3deg); opacity: 1; background-position: 0% 50%; filter: blur(0px); }
+            45% { transform: scale(0.95) rotate(-1deg); }
+            65% { transform: scale(1.06) rotate(0.5deg); }
+            100% { transform: scale(1) rotate(0deg); opacity: 1; background-position: 0% 50%; }
+        }
+        .stat-number::after {
+            content: ''; position: absolute; top: 50%; left: 50%;
+            width: 120%; height: 120%; transform: translate(-50%, -50%);
+            border-radius: 50%; background: radial-gradient(circle, var(--glow-color) 0%, transparent 70%);
+            opacity: 0; pointer-events: none; z-index: -1;
+        }
+        .stat-number.pop::after { animation: glowPulse 0.7s ease forwards; }
+        @keyframes glowPulse {
+            0% { opacity: 0; transform: translate(-50%, -50%) scale(0.3); }
+            30% { opacity: 0.8; transform: translate(-50%, -50%) scale(1.2); }
+            70% { opacity: 0.4; transform: translate(-50%, -50%) scale(1.5); }
+            100% { opacity: 0; transform: translate(-50%, -50%) scale(2); }
+        }
+        .sparkle-container {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none; z-index: 5; overflow: visible;
+        }
+        .sparkle-particle {
+            position: absolute; border-radius: 50%; pointer-events: none;
+            animation: sparkleFly 0.8s ease-out forwards;
+            width: 8px; height: 8px;
+        }
+        @keyframes sparkleFly {
+            0% { opacity: 1; transform: translate(0,0) scale(1) rotate(0deg); }
+            100% { opacity: 0; transform: translate(var(--tx), var(--ty)) scale(0) rotate(360deg); }
+        }
+        .stat-card.glow-pulse::before {
+            content: ''; position: absolute; inset: -3px; border-radius: 30px; padding: 3px;
+            background: conic-gradient(from var(--angle, 0deg), #ffb3c6, #ff6b8a, #ffd700, #ffb3c6);
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor; mask-composite: exclude;
+            pointer-events: none; opacity: 0;
+            animation: borderGlow 0.8s ease forwards;
+        }
+        @keyframes borderGlow {
+            0% { --angle: 0deg; opacity: 0; }
+            20% { opacity: 1; }
+            80% { opacity: 1; }
+            100% { --angle: 360deg; opacity: 0; }
+        }
+        @property --angle { syntax: '<angle>'; initial-value: 0deg; inherits: false; }
+
+        /* ===== GOAL PROGRESS ===== */
+        .goal-section {
+            position: relative; z-index: 2;
+            margin: 2px 0 6px; flex-shrink: 0;
+        }
+        .goal-card {
+            background: var(--glass-bg); backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border); border-radius: 18px;
+            padding: 10px 16px; box-shadow: var(--card-shadow);
+        }
+        .goal-row {
+            display: flex; align-items: center; justify-content: space-between;
+            gap: 8px; flex-wrap: wrap;
+        }
+        .goal-label { font-size: 0.7rem; color: var(--text-secondary); opacity: 0.7; }
+        .goal-select {
+            background: var(--glass-bg); border: 1px solid var(--glass-border);
+            border-radius: 30px; padding: 4px 12px; color: var(--text-primary);
+            font-size: 0.75rem; font-weight: 500; cursor: pointer;
+            backdrop-filter: blur(4px);
+        }
+        .goal-bar-wrap {
+            margin-top: 6px; width: 100%; height: 6px;
+            background: rgba(255,255,255,0.08); border-radius: 10px;
+            overflow: hidden;
+        }
+        .goal-bar {
+            height: 100%; width: 0%;
+            background: linear-gradient(90deg, #ffb3c6, #ff6b8a);
+            border-radius: 10px; transition: width 0.4s ease;
+        }
+        .goal-text {
+            font-size: 0.6rem; color: var(--goal-color); opacity: 0.8;
+            text-align: right; margin-top: 2px;
+        }
+
+        /* ===== MANTRA ===== */
+        .mantra-section {
+            position: relative; z-index: 2;
+            margin: 4px 0 6px; flex-shrink: 0;
+        }
+        .mantra-card {
+            background: var(--glass-bg); backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border); border-radius: 20px;
+            padding: 8px 16px; text-align: center; box-shadow: var(--card-shadow);
+        }
+        .mantra-day { font-size: 0.55rem; text-transform: uppercase; letter-spacing: 1.5px; color: var(--text-secondary); opacity: 0.5; }
+        .mantra-text { font-size: 1.2rem; font-weight: 600; color: var(--mantra-color); letter-spacing: 1px; }
+
+        /* ===== TAP BUTTON ===== */
+        .tap-section {
+            position: relative; z-index: 2;
+            display: flex; justify-content: center; align-items: center;
+            padding: 8px 0 12px; flex-shrink: 0;
+        }
+        .tap-btn-wrap {
+            position: relative; width: 210px; height: 210px;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .tap-btn-wrap::before {
+            content: ''; position: absolute; inset: -20px; border-radius: 50%;
+            background: radial-gradient(circle, rgba(255,180,200,0.15) 0%, transparent 70%);
+            animation: pulseGlow 2s ease-in-out infinite; pointer-events: none;
+        }
+        @keyframes pulseGlow {
+            0%, 100% { transform: scale(0.9); opacity: 0.3; }
+            50% { transform: scale(1.1); opacity: 0.8; }
+        }
+        .tap-btn {
+            width: 100%; height: 100%; border-radius: 50%; border: none;
+            background: var(--btn-gradient);
+            color: #fff; font-size: 1.2rem; font-weight: 600; letter-spacing: 0.5px;
+            box-shadow: var(--btn-shadow), inset 0 -4px 12px rgba(0,0,0,0.15), inset 0 4px 12px rgba(255,255,255,0.20);
+            cursor: pointer; transition: transform 0.08s ease, box-shadow 0.15s ease, background 0.1s ease;
+            display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+            touch-action: manipulation; user-select: none; position: relative; z-index: 2;
+            font-family: inherit; padding: 16px; text-align: center; line-height: 1.3;
+        }
+        .tap-btn:active {
+            transform: scale(0.92);
+            box-shadow: 0 0 100px rgba(240,130,160,0.6), 0 0 40px rgba(255,200,215,0.4), inset 0 -2px 8px rgba(0,0,0,0.20);
+            background: linear-gradient(145deg, #fcaec0, #e8829a);
+        }
+        .tap-btn .btn-icon { font-size: 2.2rem; line-height: 1; pointer-events: none; }
+        .tap-btn .btn-label { font-size: 1.0rem; font-weight: 500; pointer-events: none; }
+        .tap-btn .btn-sub { font-size: 0.6rem; opacity: 0.85; font-weight: 300; pointer-events: none; }
+
+        .ripple-container {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            border-radius: 50%; pointer-events: none; overflow: visible; z-index: 1;
+        }
+        .ripple-ring {
+            position: absolute; top: 50%; left: 50%; width: 0; height: 0;
+            border-radius: 50%; background: var(--ripple-color);
+            transform: translate(-50%, -50%);
+            animation: rippleOut 0.8s ease-out forwards;
+            pointer-events: none;
+        }
+        .light-ring {
+            position: absolute; top: 50%; left: 50%; width: 0; height: 0;
+            border-radius: 50%; background: transparent;
+            box-shadow: 0 0 60px rgba(255,200,215,0.6);
+            transform: translate(-50%, -50%);
+            animation: lightRingOut 0.6s ease-out forwards;
+            pointer-events: none;
+        }
+        @keyframes rippleOut {
+            0% { width: 0; height: 0; opacity: 1; }
+            100% { width: 400px; height: 400px; opacity: 0; }
+        }
+        @keyframes lightRingOut {
+            0% { width: 0; height: 0; opacity: 0.8; }
+            100% { width: 400px; height: 400px; opacity: 0; }
+        }
+
+        /* ===== TOAST — TRANSPARENT GLASS STYLE ===== */
+        .toast-container {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 100;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .toast-item {
+            background: var(--toast-bg);
+            backdrop-filter: blur(24px) saturate(1.4);
+            -webkit-backdrop-filter: blur(24px) saturate(1.4);
+            border: 1px solid var(--toast-border);
+            border-radius: 28px;
+            padding: 18px 32px;
+            max-width: 88vw;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.08);
+            text-align: center;
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            letter-spacing: 0.5px;
+            animation: toastPop 1.4s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+            white-space: normal;
+            word-break: break-word;
+            transform-origin: center;
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            border-left: 4px solid #ff6b8a;
+            border-right: 4px solid rgba(255, 107, 138, 0.15);
+            text-shadow: 0 2px 20px rgba(0,0,0,0.2);
+        }
+        .toast-item .toast-emoji {
+            margin-right: 10px;
+            display: inline-block;
+        }
+        .toast-item .toast-sub {
+            display: block;
+            font-size: 0.75rem;
+            font-weight: 400;
+            opacity: 0.6;
+            margin-top: 4px;
+            letter-spacing: 0.3px;
+        }
+        @keyframes toastPop {
+            0% { opacity: 0; transform: scale(0.5) translateY(30px); }
+            25% { opacity: 1; transform: scale(1.08) translateY(-8px); }
+            45% { transform: scale(0.96) translateY(0px); }
+            65% { transform: scale(1.03) translateY(0px); }
+            85% { opacity: 1; transform: scale(1) translateY(0px); }
+            100% { opacity: 0; transform: scale(0.85) translateY(-15px); }
+        }
+
+        /* ===== NOTICE ===== */
+        .notice-section {
+            position: relative; z-index: 2;
+            margin: 4px 0 6px; flex-shrink: 0;
+        }
+        .notice-card {
+            background: var(--notice-bg); backdrop-filter: blur(8px);
+            border: 1px solid var(--glass-border); border-radius: 16px;
+            padding: 10px 16px; box-shadow: var(--card-shadow);
+        }
+        .notice-title { font-size: 0.6rem; text-transform: uppercase; letter-spacing: 1.5px; color: var(--text-secondary); opacity: 0.5; }
+        .notice-text { font-size: 0.85rem; margin-top: 2px; line-height: 1.4; color: var(--text-primary); opacity: 0.85; font-style: italic; }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 380px) {
+            .tap-btn-wrap { width: 170px; height: 170px; }
+            .tap-btn .btn-label { font-size: 0.85rem; }
+            .stat-number { font-size: 2.6rem; }
+            .app-title { font-size: 1.2rem; }
+            .toast-item { font-size: 1.2rem; padding: 14px 20px; }
+        }
+        @media (max-height: 700px) {
+            .tap-btn-wrap { width: 150px; height: 150px; }
+            .stat-number { font-size: 2.4rem; }
+            .header { padding-top: 10px; }
+            .tap-section { padding: 4px 0 8px; }
+            .toast-item { font-size: 1.1rem; padding: 12px 18px; }
+        }
+        @media (max-height: 600px) {
+            .tap-btn-wrap { width: 120px; height: 120px; }
+            .tap-btn .btn-label { font-size: 0.7rem; }
+            .tap-btn .btn-icon { font-size: 1.6rem; }
+            .stat-number { font-size: 2.0rem; }
+            .toast-item { font-size: 1rem; padding: 10px 16px; }
+        }
+        .hidden { display: none !important; }
+    </style>
+</head>
+<body>
+
+    <!-- ===== BACKGROUND ===== -->
+    <div class="floating-bg" aria-hidden="true">
+        <span class="om">ॐ</span><span class="om">ॐ</span><span class="om">ॐ</span>
+        <span class="om">ॐ</span><span class="om">ॐ</span><span class="om">ॐ</span>
+        <span class="petal">🌸</span><span class="petal">🌸</span><span class="petal">🌸</span>
+        <span class="petal">🌸</span><span class="petal">🌸</span>
+    </div>
+
+    <!-- ===== TOAST CONTAINER ===== -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <div class="app-container" id="appContainer">
+
+        <!-- ===== HEADER ===== -->
+        <header class="header">
+            <div class="header-left">
+                <div class="app-title">
+                    <span class="flower">🌸</span>
+                    <span class="title-text">Radhe Naam</span>
+                    <span class="flower">🌸</span>
+                </div>
+                <div class="app-subtitle">✦ Premium Jap Experience ✦</div>
+            </div>
+            <div class="header-actions">
+                <button class="icon-btn" id="soundToggle" aria-label="Toggle Sound">🔊</button>
+                <button class="icon-btn" id="themeToggle" aria-label="Toggle Theme"><span id="themeIcon">🌙</span></button>
+                <button class="icon-btn" id="resetBtn" aria-label="Reset Data">⚙️</button>
+            </div>
+        </header>
+
+        <!-- ===== DYNAMIC ISLAND ===== -->
+        <div class="dynamic-island">
+            <div class="island-content hidden" id="islandContent">
+                <span class="island-icon">🌸</span>
+                <span class="island-text" id="islandText">Radhe Radhe</span>
+            </div>
+        </div>
+
+        <!-- ===== STATS ===== -->
+        <div class="stats-grid">
+            <div class="stat-card" id="statCard">
+                <span class="om-symbol">ॐ</span>
+                <div class="stat-label">✦ Total Jap ✦</div>
+                <div class="stat-number" id="totalCountDisplay">0</div>
+                <div class="sparkle-container" id="sparkleContainer"></div>
+            </div>
+        </div>
+
+        <!-- ===== GOAL ===== -->
+        <div class="goal-section">
+            <div class="goal-card">
+                <div class="goal-row">
+                    <span class="goal-label">🎯 दैनिक लक्ष्य</span>
+                    <select class="goal-select" id="goalSelect">
+                        <option value="100">100</option>
+                        <option value="500" selected>500</option>
+                        <option value="1000">1000</option>
+                        <option value="5000">5000</option>
+                        <option value="10000">10000</option>
+                    </select>
+                </div>
+                <div class="goal-bar-wrap"><div class="goal-bar" id="goalBar"></div></div>
+                <div class="goal-text" id="goalText">0 / 500</div>
+            </div>
+        </div>
+
+        <!-- ===== MANTRA ===== -->
+        <div class="mantra-section">
+            <div class="mantra-card">
+                <div class="mantra-day" id="mantraDayLabel">Today's Mantra</div>
+                <div class="mantra-text" id="mantraText">Radhe Krishna</div>
+            </div>
+        </div>
+
+        <!-- ===== TAP BUTTON ===== -->
+        <div class="tap-section">
+            <div class="tap-btn-wrap">
+                <button class="tap-btn" id="tapBtn">
+                    <span class="btn-icon">🌸</span>
+                    <span class="btn-label">Tap For</span>
+                    <span class="btn-label">Radhe Naam</span>
+                    <span class="btn-sub">— chant with devotion —</span>
+                </button>
+                <div class="ripple-container" id="rippleContainer"></div>
+            </div>
+        </div>
+
+        <!-- ===== NOTICE ===== -->
+        <div class="notice-section">
+            <div class="notice-card">
+                <div class="notice-title">✦ Today's Notice ✦</div>
+                <div class="notice-text" id="noticeText">Chant the divine name with love. Each repetition brings you closer to the eternal bliss.</div>
+            </div>
+        </div>
+
+        <div style="height: 4px; flex-shrink: 0;"></div>
+    </div>
+
+    <script>
+        (function() {
+            'use strict';
+
+            // ============================================================
+            //  CONSTANTS & STATE
+            // ============================================================
+            const STORAGE_KEY = 'radhe_jap_data_v2';
+            const THEME_KEY = 'radhe_jap_theme';
+            const NOTICE_DATE_KEY = 'radhe_notice_date';
+            const GOAL_KEY = 'radhe_jap_goal';
+
+            let soundEnabled = true;
+            let speechSynth = window.speechSynthesis;
+            let radheUtterance = null;
+            let premUtterance = null;
+
+            function getRadheUtterance() {
+                if (!radheUtterance) {
+                    radheUtterance = new SpeechSynthesisUtterance('Radhe');
+                    radheUtterance.lang = 'hi-IN';
+                    radheUtterance.rate = 0.9;
+                    radheUtterance.pitch = 1.1;
+                    radheUtterance.volume = 1;
+                }
+                return radheUtterance;
+            }
+            function getPremUtterance() {
+                if (!premUtterance) {
+                    premUtterance = new SpeechSynthesisUtterance('Prem se bolo Radhe Radhe');
+                    premUtterance.lang = 'hi-IN';
+                    premUtterance.rate = 0.85;
+                    premUtterance.pitch = 1.0;
+                    premUtterance.volume = 1;
+                }
+                return premUtterance;
+            }
+            function speakRadhe() {
+                if (!soundEnabled || !speechSynth) return;
+                speechSynth.cancel();
+                speechSynth.speak(getRadheUtterance());
+            }
+            function speakPremRadhe() {
+                if (!soundEnabled || !speechSynth) return;
+                speechSynth.cancel();
+                speechSynth.speak(getPremUtterance());
+            }
+
+            // ============================================================
+            //  LOCALSTORAGE
+            // ============================================================
+            function loadData() {
+                try {
+                    const raw = localStorage.getItem(STORAGE_KEY);
+                    if (raw) {
+                        const parsed = JSON.parse(raw);
+                        if (typeof parsed.total === 'number') return parsed;
+                    }
+                } catch (_) {}
+                return { total: 0, lastDate: null, dailyLog: {} };
+            }
+            function saveData(data) {
+                try { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); } catch (_) {}
+            }
+            function getTodayKey() {
+                return new Date().toLocaleDateString('en-IN', { timeZone: 'Asia/Kolkata' });
+            }
+
+            // ============================================================
+            //  STATE
+            // ============================================================
+            let state = loadData();
+            const todayKey = getTodayKey();
+            let totalCount = state.total || 0;
+            let lastMilestone = Math.floor(totalCount / 100) * 100;
+            let goal = parseInt(localStorage.getItem(GOAL_KEY) || '500', 10);
+            let todayCount = state.dailyLog && state.dailyLog[todayKey] ? state.dailyLog[todayKey] : 0;
+
+            // ============================================================
+            //  DOM REFS
+            // ============================================================
+            const totalDisplay = document.getElementById('totalCountDisplay');
+            const statCard = document.getElementById('statCard');
+            const sparkleContainer = document.getElementById('sparkleContainer');
+            const tapBtn = document.getElementById('tapBtn');
+            const rippleContainer = document.getElementById('rippleContainer');
+            const toastContainer = document.getElementById('toastContainer');
+            const islandContent = document.getElementById('islandContent');
+            const islandText = document.getElementById('islandText');
+            const themeToggle = document.getElementById('themeToggle');
+            const themeIcon = document.getElementById('themeIcon');
+            const soundToggle = document.getElementById('soundToggle');
+            const resetBtn = document.getElementById('resetBtn');
+            const mantraText = document.getElementById('mantraText');
+            const mantraDayLabel = document.getElementById('mantraDayLabel');
+            const noticeText = document.getElementById('noticeText');
+            const goalSelect = document.getElementById('goalSelect');
+            const goalBar = document.getElementById('goalBar');
+            const goalText = document.getElementById('goalText');
+
+            // ============================================================
+            //  FORMAT
+            // ============================================================
+            function formatNumber(n) {
+                if (n < 0) return '0';
+                if (n < 1000) return n.toString();
+                if (n < 10000) {
+                    const k = n / 1000;
+                    return (k === Math.floor(k)) ? k.toFixed(0) + 'K' : k.toFixed(1) + 'K';
+                }
+                if (n < 1000000) {
+                    const k = n / 1000;
+                    return (k === Math.floor(k)) ? k.toFixed(0) + 'K' : k.toFixed(1) + 'K';
+                }
+                if (n < 1000000000) {
+                    const m = n / 1000000;
+                    return (m === Math.floor(m)) ? m.toFixed(0) + 'M' : m.toFixed(1) + 'M';
+                }
+                if (n < 1000000000000) {
+                    const b = n / 1000000000;
+                    return (b === Math.floor(b)) ? b.toFixed(0) + 'B' : b.toFixed(1) + 'B';
+                }
+                const t = n / 1000000000000;
+                return (t === Math.floor(t)) ? t.toFixed(0) + 'T' : t.toFixed(1) + 'T';
+            }
+
+            // ============================================================
+            //  UPDATE UI
+            // ============================================================
+            function updateUI() {
+                const formatted = formatNumber(totalCount);
+                totalDisplay.textContent = formatted;
+
+                totalDisplay.classList.remove('pop');
+                void totalDisplay.offsetWidth;
+                totalDisplay.classList.add('pop');
+
+                statCard.classList.remove('glow-pulse');
+                void statCard.offsetWidth;
+                statCard.classList.add('glow-pulse');
+
+                createSparkles();
+
+                const progress = Math.min(todayCount / goal, 1);
+                goalBar.style.width = (progress * 100) + '%';
+                goalText.textContent = `${todayCount} / ${goal}`;
+
+                state.total = totalCount;
+                if (!state.dailyLog) state.dailyLog = {};
+                state.dailyLog[todayKey] = todayCount;
+                state.lastDate = todayKey;
+                saveData(state);
+            }
+
+            // ============================================================
+            //  SPARKLES
+            // ============================================================
+            function createSparkles() {
+                const colors = ['#ffb3c6', '#ff6b8a', '#ffd700', '#ff9eb5', '#fcaec0', '#fff0c0'];
+                const count = 14 + Math.floor(Math.random() * 10);
+                for (let i = 0; i < count; i++) {
+                    const p = document.createElement('div');
+                    p.className = 'sparkle-particle';
+                    const size = 4 + Math.random() * 8;
+                    const angle = Math.random() * 2 * Math.PI;
+                    const dist = 40 + Math.random() * 90;
+                    const tx = Math.cos(angle) * dist;
+                    const ty = Math.sin(angle) * dist - 20;
+                    const color = colors[Math.floor(Math.random() * colors.length)];
+                    p.style.width = size + 'px';
+                    p.style.height = size + 'px';
+                    p.style.background = color;
+                    p.style.boxShadow = `0 0 ${size * 1.5}px ${color}`;
+                    p.style.setProperty('--tx', tx + 'px');
+                    p.style.setProperty('--ty', ty + 'px');
+                    p.style.left = (50 + (Math.random() - 0.5) * 10) + '%';
+                    p.style.top = (50 + (Math.random() - 0.5) * 10) + '%';
+                    p.style.animationDuration = (0.5 + Math.random() * 0.4) + 's';
+                    sparkleContainer.appendChild(p);
+                    setTimeout(() => { if (p.parentNode) p.remove(); }, 1000);
+                }
+            }
+
+            // ============================================================
+            //  MANTRA & NOTICE
+            // ============================================================
+            function getWeeklyMantra() {
+                const days = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+                const mantras = {
+                    'Sunday':'Jai Jai Radhe','Monday':'Radhe Krishna','Tuesday':'Jai Shri Radhe',
+                    'Wednesday':'Radhe Govind','Thursday':'Radhe Shyam','Friday':'Radhe Radhe',
+                    'Saturday':'Prem Se Bolo Radhe Radhe'
+                };
+                const now = new Date();
+                const dayName = days[now.getDay()];
+                return { day: dayName, mantra: mantras[dayName] || 'Radhe Radhe' };
+            }
+            function updateMantra() {
+                const { day, mantra } = getWeeklyMantra();
+                mantraDayLabel.textContent = '✦ ' + day + ' Mantra';
+                mantraText.textContent = mantra;
+            }
+
+            const dailyNotices = {
+                'Sunday':'Sunday is for devotion – immerse yourself in the divine name.',
+                'Monday':'Start the week with Radhe – let the name guide you.',
+                'Tuesday':'Tuesday’s grace – chant Radhe and feel the strength.',
+                'Wednesday':'Midweek peace – Radhe Radhe soothes the soul.',
+                'Thursday':'Thursday blessings – the name of Radhe is your refuge.',
+                'Friday':'Friday’s love – let Radhe fill your heart with joy.',
+                'Saturday':'Saturday surrender – Radhe Radhe, all is well.'
+            };
+            function getDailyNotice() {
+                const days = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+                const now = new Date();
+                return dailyNotices[days[now.getDay()]] || 'Chant the divine name with love.';
+            }
+            function updateNotice() {
+                noticeText.textContent = getDailyNotice();
+                try { localStorage.setItem(NOTICE_DATE_KEY, todayKey); } catch(_) {}
+            }
+
+            // ============================================================
+            //  DYNAMIC ISLAND (secondary)
+            // ============================================================
+            const islandMessages = [
+                'Radhe Radhe 🌸','Jai Shri Radhe ✨','Radhe Krishna 🌺','Jai Radhe 💖',
+                'Prem Se Bolo Radhe Radhe 🕊️','Radhe Radhe 🙏','Shri Radhe 🌼',
+                'Radhe Govind 🌿','Radhe Shyam 🌙','Jai Jai Radhe 🌟',
+                'Radhe Radhe 🌹','Radhe Krishna 🌷','Jai Radhe 🌺','Om Radhe 🌸'
+            ];
+            let islandTimeout = null;
+            function showIslandNotification(msg) {
+                if (islandTimeout) { clearTimeout(islandTimeout); islandTimeout = null; }
+                islandText.textContent = msg;
+                islandContent.classList.remove('hidden');
+                islandTimeout = setTimeout(() => {
+                    islandContent.classList.add('hidden');
+                    islandTimeout = null;
+                }, 2800);
+            }
+
+            // ============================================================
+            //  TOAST — TRANSPARENT GLASS (primary popup)
+            // ============================================================
+            const toastMessages = [
+                '🌸 Radhe',
+                '🌸 Radhe Radhe',
+                '🌸 Jai Radhe',
+                '🌸 Radhe Krishna',
+                '🌸 Radhe Shyam',
+                '🌸 Prem Radhe',
+                '🌸 Radhe Govind',
+                '🌸 Hare Krishna',
+                '🌸 Radhe Radhe'
+            ];
+            const toastMessages10 = [
+                '✨ Radhe Radhe 🌸',
+                '✨ Jai Shri Radhe ✨',
+                '✨ Radhe Krishna 🌺',
+                '✨ Jai Radhe 💖',
+                '✨ Prem Se Bolo Radhe Radhe 🕊️',
+                '✨ Radhe Radhe 🙏',
+                '✨ Shri Radhe 🌼',
+                '✨ Radhe Govind 🌿',
+                '✨ Radhe Shyam 🌙',
+                '✨ Jai Jai Radhe 🌟',
+                '✨ Radhe Radhe 🌹',
+                '✨ Radhe Krishna 🌷',
+                '✨ Jai Radhe 🌺',
+                '✨ Om Radhe 🌸'
+            ];
+            let toastTimeout = null;
+
+            function showToast(message, isMilestone = false) {
+                const existing = toastContainer.querySelector('.toast-item');
+                if (existing) existing.remove();
+
+                const el = document.createElement('div');
+                el.className = 'toast-item';
+
+                // Pick a random emoji
+                const emojis = ['🌸', '✨', '🌺', '💖', '🕊️', '🙏', '🌼', '🌿', '🌙', '🌟'];
+                const emoji = emojis[Math.floor(Math.random() * emojis.length)];
+
+                if (isMilestone) {
+                    // Special style for milestone (100 counts)
+                    el.innerHTML = `
+                        <span class="toast-emoji">🎉</span>
+                        ${message}
+                        <span class="toast-sub">✨ Prem se bolo Radhe Radhe ✨</span>
+                    `;
+                    el.style.borderLeft = '4px solid #ffd700';
+                    el.style.borderRight = '4px solid rgba(255, 215, 0, 0.15)';
+                    el.style.boxShadow = '0 20px 60px rgba(0,0,0,0.5), 0 0 60px rgba(255, 215, 0, 0.08)';
+                } else {
+                    el.innerHTML = `<span class="toast-emoji">${emoji}</span> ${message}`;
+                }
+
+                toastContainer.appendChild(el);
+
+                if (toastTimeout) clearTimeout(toastTimeout);
+                toastTimeout = setTimeout(() => {
+                    if (el.parentNode) el.remove();
+                    toastTimeout = null;
+                }, 1500);
+            }
+
+            // ============================================================
+            //  RIPPLE & LIGHT RING
+            // ============================================================
+            function createRipple() {
+                const ring = document.createElement('div');
+                ring.className = 'ripple-ring';
+                rippleContainer.appendChild(ring);
+                setTimeout(() => { if (ring.parentNode) ring.remove(); }, 900);
+            }
+            function createLightRing() {
+                const ring = document.createElement('div');
+                ring.className = 'light-ring';
+                document.querySelector('.tap-btn-wrap').appendChild(ring);
+                setTimeout(() => { if (ring.parentNode) ring.remove(); }, 700);
+            }
+
+            // ============================================================
+            //  FIREWORKS
+            // ============================================================
+            function fireworkBurst() {
+                const colors = ['#ff6b8a', '#ffb3c6', '#ffd700', '#ff9eb5', '#fff0c0', '#ff4d6d'];
+                for (let i = 0; i < 40; i++) {
+                    const p = document.createElement('div');
+                    p.style.position = 'fixed';
+                    p.style.width = (6 + Math.random() * 10) + 'px';
+                    p.style.height = p.style.width;
+                    p.style.borderRadius = '50%';
+                    p.style.background = colors[Math.floor(Math.random() * colors.length)];
+                    p.style.pointerEvents = 'none';
+                    p.style.zIndex = '100';
+                    p.style.left = (20 + Math.random() * 60) + '%';
+                    p.style.top = (20 + Math.random() * 40) + '%';
+                    p.style.boxShadow = `0 0 20px ${p.style.background}`;
+                    const angle = Math.random() * 2 * Math.PI;
+                    const dist = 80 + Math.random() * 150;
+                    const tx = Math.cos(angle) * dist;
+                    const ty = Math.sin(angle) * dist - 30;
+                    p.style.transition = 'all 0.8s cubic-bezier(0.34, 1.56, 0.64, 1)';
+                    document.body.appendChild(p);
+                    requestAnimationFrame(() => {
+                        p.style.transform = `translate(${tx}px, ${ty}px) scale(0.2)`;
+                        p.style.opacity = '0';
+                    });
+                    setTimeout(() => { if (p.parentNode) p.remove(); }, 1000);
+                }
+            }
+
+            // ============================================================
+            //  MAIN TAP
+            // ============================================================
+            function handleTap(e) {
+                if (e) { e.preventDefault(); e.stopPropagation(); }
+
+                totalCount += 1;
+                todayCount += 1;
+
+                speakRadhe();
+
+                // Check milestone (every 100)
+                const currentMilestone = Math.floor(totalCount / 100) * 100;
+                if (currentMilestone > 0 && currentMilestone !== lastMilestone) {
+                    lastMilestone = currentMilestone;
+                    speakPremRadhe();
+                    fireworkBurst();
+                    showToast('🎉 Prem se bolo Radhe Radhe! 🎉', true);
+                } else {
+                    // Normal toast – random message
+                    const msg = toastMessages[Math.floor(Math.random() * toastMessages.length)];
+                    showToast(msg, false);
+                }
+
+                // Every 10 counts – show a special toast in addition to the normal one
+                if (totalCount % 10 === 0 && totalCount > 0) {
+                    const idx = (Math.floor(totalCount / 10) - 1) % toastMessages10.length;
+                    const msg10 = toastMessages10[idx] || '🌸 Radhe Radhe';
+                    // Show a second toast with 10-count message (slightly delayed)
+                    setTimeout(() => {
+                        showToast(`✨ ${msg10} ✨`, false);
+                    }, 400);
+
+                    // Also show in dynamic island
+                    const islandIdx = (Math.floor(totalCount / 10) - 1) % islandMessages.length;
+                    showIslandNotification(islandMessages[islandIdx] || 'Radhe Radhe 🌸');
+                }
+
+                createRipple();
+                createLightRing();
+                updateUI();
+
+                if (navigator.vibrate) navigator.vibrate(12);
+            }
+
+            // ============================================================
+            //  THEME
+            // ============================================================
+            function getSavedTheme() {
+                try { return localStorage.getItem(THEME_KEY) || 'dark'; } catch(_) { return 'dark'; }
+            }
+            function setTheme(theme) {
+                if (theme === 'light') {
+                    document.documentElement.setAttribute('data-theme', 'light');
+                    themeIcon.textContent = '☀️';
+                } else {
+                    document.documentElement.removeAttribute('data-theme');
+                    themeIcon.textContent = '🌙';
+                }
+                try { localStorage.setItem(THEME_KEY, theme); } catch(_) {}
+            }
+            function toggleTheme() {
+                const current = document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+                setTheme(current === 'light' ? 'dark' : 'light');
+            }
+
+            // ============================================================
+            //  SOUND TOGGLE
+            // ============================================================
+            function toggleSound() {
+                soundEnabled = !soundEnabled;
+                soundToggle.textContent = soundEnabled ? '🔊' : '🔇';
+                if (soundEnabled && speechSynth) {
+                    speechSynth.cancel();
+                    const dummy = new SpeechSynthesisUtterance(' ');
+                    dummy.volume = 0;
+                    speechSynth.speak(dummy);
+                }
+            }
+
+            // ============================================================
+            //  RESET
+            // ============================================================
+            function resetData() {
+                if (confirm('क्या आप वाकई सारा डेटा रीसेट करना चाहते हैं?')) {
+                    totalCount = 0;
+                    todayCount = 0;
+                    lastMilestone = 0;
+                    state = { total: 0, lastDate: null, dailyLog: {} };
+                    saveData(state);
+                    updateUI();
+                    showIslandNotification('🔄 Data Reset');
+                    showToast('🔄 Data Reset', false);
+                }
+            }
+
+            // ============================================================
+            //  GOAL
+            // ============================================================
+            goalSelect.value = goal;
+            goalSelect.addEventListener('change', function() {
+                goal = parseInt(this.value, 10);
+                localStorage.setItem(GOAL_KEY, goal.toString());
+                updateUI();
+            });
+
+            // ============================================================
+            //  INIT
+            // ============================================================
+            function init() {
+                setTheme(getSavedTheme());
+                updateMantra();
+                updateNotice();
+                if (state.dailyLog && state.dailyLog[todayKey]) {
+                    todayCount = state.dailyLog[todayKey];
+                } else {
+                    todayCount = 0;
+                }
+                updateUI();
+
+                tapBtn.addEventListener('click', handleTap);
+                tapBtn.addEventListener('touchstart', handleTap, { passive: false });
+                tapBtn.addEventListener('contextmenu', (e) => e.preventDefault());
+
+                themeToggle.addEventListener('click', toggleTheme);
+                themeToggle.addEventListener('touchstart', (e) => { e.preventDefault(); toggleTheme(); }, { passive: false });
+
+                soundToggle.addEventListener('click', toggleSound);
+                soundToggle.addEventListener('touchstart', (e) => { e.preventDefault(); toggleSound(); }, { passive: false });
+
+                resetBtn.addEventListener('click', resetData);
+                resetBtn.addEventListener('touchstart', (e) => { e.preventDefault(); resetData(); }, { passive: false });
+
+                document.addEventListener('keydown', (e) => {
+                    if (e.key === ' ' || e.key === 'Enter') {
+                        const active = document.activeElement;
+                        if (active && (active.tagName === 'INPUT' || active.tagName === 'SELECT' || active.tagName === 'TEXTAREA')) return;
+                        e.preventDefault();
+                        handleTap(e);
+                    }
+                });
+
+                const resumeSpeech = function() {
+                    if (speechSynth) {
+                        const dummy = new SpeechSynthesisUtterance(' ');
+                        dummy.volume = 0;
+                        speechSynth.speak(dummy);
+                    }
+                    document.removeEventListener('touchstart', resumeSpeech);
+                    document.removeEventListener('click', resumeSpeech);
+                };
+                document.addEventListener('touchstart', resumeSpeech, { once: true });
+                document.addEventListener('click', resumeSpeech, { once: true });
+
+                console.log('🌸 Radhe Naam Jap – Premium loaded. Total:', totalCount);
+            }
+
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', init);
+            } else {
+                init();
+            }
+
+            // Auto-save
+            document.addEventListener('visibilitychange', () => {
+                if (document.visibilityState === 'hidden') {
+                    state.total = totalCount;
+                    if (!state.dailyLog) state.dailyLog = {};
+                    state.dailyLog[todayKey] = todayCount;
+                    state.lastDate = todayKey;
+                    saveData(state);
+                }
+            });
+            window.addEventListener('beforeunload', () => {
+                state.total = totalCount;
+                if (!state.dailyLog) state.dailyLog = {};
+                state.dailyLog[todayKey] = todayCount;
+                state.lastDate = todayKey;
+                saveData(state);
+            });
+
+        })();
+    </script>
+
+</body>
+</html>
